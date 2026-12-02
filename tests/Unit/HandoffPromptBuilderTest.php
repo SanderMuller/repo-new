@@ -60,3 +60,22 @@ it('tells the user to commit first only when Tia needs a commit', function (bool
     'needs a commit' => [true],
     'does not' => [false],
 ]);
+
+it('names the namespace the scaffold wrote for a known vendor', function (): void {
+    $state = new WizardState();
+    $state->category = 'php-package';
+    $state->vendor = 'sandermuller';
+    $state->package = 'queue-insights';
+
+    expect(new HandoffPromptBuilder()->build($state, '/tmp/demo'))->toContain('namespace: SanderMuller\\QueueInsights');
+});
+
+it('names the namespace override in the handoff prompt', function (): void {
+    $state = new WizardState();
+    $state->category = 'php-package';
+    $state->vendor = 'acme';
+    $state->package = 'queue-insights';
+    $state->namespace = 'AcMe\\Queue';
+
+    expect(new HandoffPromptBuilder()->build($state, '/tmp/demo'))->toContain('namespace: AcMe\\Queue)');
+});

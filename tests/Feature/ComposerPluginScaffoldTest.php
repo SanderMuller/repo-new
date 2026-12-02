@@ -96,7 +96,7 @@ it('writes PHP that lints, and a PHPStan config, for every shape', function (str
 
     expect($sources)->not->toBeEmpty()
         ->and(file_exists($this->tmp . '/phpstan.neon.dist'))->toBeTrue()
-        ->and(readFileContents($this->tmp . '/src/Plugin.php'))->toContain("namespace Sandermuller\\MyPlugin;\n");
+        ->and(readFileContents($this->tmp . '/src/Plugin.php'))->toContain("namespace SanderMuller\\MyPlugin;\n");
 
     foreach ($sources === false ? [] : $sources as $source) {
         expect(phpLints($source))->toBeTrue();

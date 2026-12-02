@@ -21,6 +21,9 @@ final class WizardState
     /** Composer package, kebab-case. Part after `/`. */
     public ?string $package = null;
 
+    /** Root PHP namespace, for example `SanderMuller\QueueInsights`. Null means derive it from the composer name. */
+    public ?string $namespace = null;
+
     /** Free text. */
     public ?string $description = null;
 
@@ -73,6 +76,12 @@ final class WizardState
 
     /** Author email (from git config or wizard). */
     public ?string $authorEmail = null;
+
+    /** laravel-project keeps Laravel's App namespace; skill-bundle ships no PHP. */
+    public function hasRootNamespace(): bool
+    {
+        return ! in_array($this->category, ['laravel-project', 'skill-bundle'], true);
+    }
 
     /**
      * Composer name (vendor/package), if both halves are set.

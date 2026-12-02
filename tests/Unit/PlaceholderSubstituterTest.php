@@ -17,10 +17,10 @@ it('substitutes all twelve placeholders for sandermuller/queue-insights', functi
 
     expect($sub->substitute('__VENDOR__'))->toBe('sandermuller')
         ->and($sub->substitute('__PACKAGE__'))->toBe('queue-insights')
-        ->and($sub->substitute('__VENDOR_STUDLY__'))->toBe('Sandermuller')
+        ->and($sub->substitute('__VENDOR_STUDLY__'))->toBe('SanderMuller')
         ->and($sub->substitute('__PACKAGE_STUDLY__'))->toBe('QueueInsights')
-        ->and($sub->substitute('__NAMESPACE__'))->toBe('Sandermuller\\QueueInsights')
-        ->and($sub->substitute('__NAMESPACE_ESCAPED__'))->toBe('Sandermuller\\\\QueueInsights')
+        ->and($sub->substitute('__NAMESPACE__'))->toBe('SanderMuller\\QueueInsights')
+        ->and($sub->substitute('__NAMESPACE_ESCAPED__'))->toBe('SanderMuller\\\\QueueInsights')
         ->and($sub->substitute('__DESCRIPTION__'))->toBe('A test package')
         ->and($sub->substitute('__AUTHOR_NAME__'))->toBe('Sander Muller')
         ->and($sub->substitute('__AUTHOR_EMAIL__'))->toBe('sander@example.com')
@@ -52,7 +52,24 @@ it('substitutes placeholders inside JSON content with escaped namespace', functi
     $input = '{"psr-4": {"__NAMESPACE_ESCAPED__\\\\": "src/"}}';
     $output = $sub->substitute($input);
 
-    expect($output)->toContain('Sandermuller\\\\QueueInsights');
+    expect($output)->toContain('SanderMuller\\\\QueueInsights');
+});
+
+it('uses the namespace override for the namespace placeholders', function (): void {
+    $state = new WizardState();
+    $state->vendor = 'acme';
+    $state->package = 'queue-insights';
+    $state->namespace = 'AcMe\\Queue';
+
+    $sub = new PlaceholderSubstituter($state);
+
+    expect($sub->substitute('__NAMESPACE__'))->toBe('AcMe\\Queue')
+        ->and($sub->substitute('__NAMESPACE_ESCAPED__'))->toBe('AcMe\\\\Queue')
+        ->and($sub->substitute('__PACKAGE_STUDLY__'))->toBe('QueueInsights');
+});
+
+it('matches a known vendor case-insensitively', function (): void {
+    expect(PlaceholderSubstituter::vendorStudly('SanderMuller'))->toBe('SanderMuller');
 });
 
 it('StudlyCase handles mixed separators, digits, and all-caps per rules', function (): void {

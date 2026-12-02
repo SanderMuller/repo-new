@@ -139,3 +139,31 @@ it('rejects an unknown --license', function (): void {
         ->and($tester->getDisplay())->toContain('--license must be one of')
         ->and(scandir($this->tmp))->toBe(['.', '..']);
 });
+
+it('rejects an invalid --namespace', function (): void {
+    $tester = runNew([
+        'name' => 'acme/demo',
+        '--type' => 'php-package',
+        '--description' => 'Demo.',
+        '--namespace' => 'acme/demo',
+        '--no-interaction' => true,
+    ]);
+
+    expect($tester->getStatusCode())->toBe(65)
+        ->and($tester->getDisplay())->toContain('Namespace must be')
+        ->and(scandir($this->tmp))->toBe(['.', '..']);
+});
+
+it('rejects --namespace for a category without a PHP namespace', function (string $type): void {
+    $tester = runNew([
+        'name' => 'acme/demo',
+        '--type' => $type,
+        '--description' => 'Demo.',
+        '--namespace' => 'Acme\\Demo',
+        '--no-interaction' => true,
+    ]);
+
+    expect($tester->getStatusCode())->toBe(65)
+        ->and($tester->getDisplay())->toContain("--namespace does not apply to {$type}")
+        ->and(scandir($this->tmp))->toBe(['.', '..']);
+})->with(['laravel-project', 'skill-bundle']);

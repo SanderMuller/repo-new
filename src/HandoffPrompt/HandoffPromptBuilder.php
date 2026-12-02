@@ -41,9 +41,9 @@ final class HandoffPromptBuilder
             throw new RuntimeException("Failed to read template {$template}");
         }
 
-        $vendorStudly = PlaceholderSubstituter::studly($state->vendor ?? '');
+        $vendorStudly = PlaceholderSubstituter::vendorStudly($state->vendor ?? '');
         $packageStudly = PlaceholderSubstituter::studly($state->package ?? '');
-        $namespace = "{$vendorStudly}\\{$packageStudly}";
+        $namespace = PlaceholderSubstituter::namespaceFor($state);
 
         if ($tiaNeedsCommit) {
             $body = rtrim($body) . "\n" . self::FIRST_COMMIT_NOTE . "\n";

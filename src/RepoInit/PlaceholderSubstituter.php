@@ -13,6 +13,11 @@ use SanderMuller\RepoNew\Wizard\WizardState;
  */
 final readonly class PlaceholderSubstituter
 {
+    /** Canonical vendor casing that StudlyCase cannot derive (`sandermuller` → `SanderMuller`, per placeholder-rules.md). */
+    private const array VENDOR_NAMESPACES = [
+        'sandermuller' => 'SanderMuller',
+    ];
+
     /** @var array<string, string> */
     private array $replacements;
 
@@ -20,14 +25,11 @@ final readonly class PlaceholderSubstituter
     {
         $vendor = $state->vendor ?? '';
         $package = $state->package ?? '';
-        $vendorStudly = self::studly($vendor);
+        $vendorStudly = self::vendorStudly($vendor);
         $packageStudly = self::studly($package);
-        $namespace = "{$vendorStudly}\\{$packageStudly}";
-        // JSON-source form: each `\` in the namespace is doubled so json_decode
-        // produces a single `\`. Result is 2 backslashes raw.
-        $namespaceEscaped = "{$vendorStudly}\\\\{$packageStudly}";
-        // NOTE: the literal string above contains 2 backslashes raw (PHP `\\\\`
-        // = 2 characters), which is exactly the JSON-source form we need.
+        $namespace = self::namespaceFor($state);
+        // For JSON sources (composer.json autoload keys).
+        $namespaceEscaped = str_replace('\\', '\\\\', $namespace);
 
         $phpVersion = $state->phpVersion ?? '8.4';
         $testRunner = $state->testFramework ?? 'pest';
@@ -68,6 +70,18 @@ final readonly class PlaceholderSubstituter
         // in long-first order; reinforce via strtr which does single-pass
         // multi-pattern replacement.
         return strtr($input, $this->replacements);
+    }
+
+    public static function namespaceFor(WizardState $state): string
+    {
+        return $state->namespace
+            ?? self::vendorStudly($state->vendor ?? '') . '\\' . self::studly($state->package ?? '');
+    }
+
+    /** StudlyCase, except for a vendor in VENDOR_NAMESPACES. */
+    public static function vendorStudly(string $vendor): string
+    {
+        return self::VENDOR_NAMESPACES[strtolower($vendor)] ?? self::studly($vendor);
     }
 
     /**

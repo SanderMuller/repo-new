@@ -9,6 +9,7 @@ use SanderMuller\RepoNew\Composer\ComposerRunner;
 use SanderMuller\RepoNew\Git\GitInitializer;
 use SanderMuller\RepoNew\HandoffPrompt\HandoffPromptBuilder;
 use SanderMuller\RepoNew\RepoInit\PerCategoryDeps;
+use SanderMuller\RepoNew\RepoInit\PlaceholderSubstituter;
 use SanderMuller\RepoNew\RepoInit\RepoInitLocator;
 use SanderMuller\RepoNew\RepoInit\StubReader;
 use SanderMuller\RepoNew\Scaffolder\LaravelProjectScaffolder;
@@ -17,6 +18,7 @@ use SanderMuller\RepoNew\Scaffolder\PackageScaffolder;
 use SanderMuller\RepoNew\Scaffolder\Scaffolder;
 use SanderMuller\RepoNew\Scaffolder\TargetDirResolver;
 use SanderMuller\RepoNew\Wizard\PhpVersionPolicy;
+use SanderMuller\RepoNew\Wizard\Question\NamespaceQuestion;
 use SanderMuller\RepoNew\Wizard\Question\SkillTagsQuestion;
 use SanderMuller\RepoNew\Wizard\Question\VariantQuestion;
 use SanderMuller\RepoNew\Wizard\Wizard;
@@ -54,6 +56,7 @@ final class NewCommand extends Command
             ->addArgument('name', InputArgument::OPTIONAL, 'Target dir / package name (kebab-case).')
             ->addOption('type', null, InputOption::VALUE_REQUIRED, 'Category: ' . implode(', ', self::CATEGORIES))
             ->addOption('vendor', null, InputOption::VALUE_REQUIRED, 'Composer vendor.')
+            ->addOption('namespace', null, InputOption::VALUE_REQUIRED, 'Root PHP namespace. Not for laravel-project or skill-bundle. Default: derived from the composer name.')
             ->addOption('description', null, InputOption::VALUE_REQUIRED, 'One-line description.')
             ->addOption('php', null, InputOption::VALUE_REQUIRED, 'PHP version: 8.4|8.5 for packages (default 8.4); 8.5 for laravel-project')
             ->addOption('laravel', null, InputOption::VALUE_REQUIRED, 'Laravel constraint (laravel-package only).')
@@ -88,6 +91,7 @@ final class NewCommand extends Command
             $wizard->run($io, $state);
 
             PhpVersionPolicy::assertAllowed($state->phpVersion ?? '', $state->category);
+            $this->assertNamespaceApplies($state);
             $this->assertTestFrameworkSupported($state);
             $this->assertLaravelRangeSupported($state);
             $this->assertHostPhpSupported($state);
@@ -167,6 +171,11 @@ final class NewCommand extends Command
 
         $this->applyType($input, $state);
         $this->applyVendorAndPackage($input, $state);
+
+        $namespace = $this->nonEmptyStringOption($input, 'namespace');
+        if ($namespace !== null) {
+            $state->namespace = NamespaceQuestion::validate($namespace);
+        }
 
         $state->description = $this->nonEmptyStringOption($input, 'description');
         $state->phpVersion = $this->nonEmptyStringOption($input, 'php');
@@ -355,6 +364,13 @@ final class NewCommand extends Command
         );
     }
 
+    private function assertNamespaceApplies(WizardState $state): void
+    {
+        if (! $state->hasRootNamespace() && $state->namespace !== null) {
+            throw new InvalidArgumentException("--namespace does not apply to {$state->category}.");
+        }
+    }
+
     private function assertTestFrameworkSupported(WizardState $state): void
     {
         if ($state->category === 'laravel-project' && $state->testFramework === 'pest') {
@@ -420,6 +436,7 @@ final class NewCommand extends Command
             ['Variant' => $state->variant ?? '—'],
             ['License' => $state->license ?? ''],
             ['Composer name' => $state->composerName() ?? ''],
+            ['Namespace' => $state->hasRootNamespace() ? PlaceholderSubstituter::namespaceFor($state) : '—'],
             ['Description' => $state->description ?? ''],
             ['PHP' => $state->phpVersion ?? ''],
             ['Laravel' => $state->laravelVersions ?? '—'],

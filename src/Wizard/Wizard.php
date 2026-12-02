@@ -6,6 +6,7 @@ use SanderMuller\RepoNew\Wizard\Question\DescriptionQuestion;
 use SanderMuller\RepoNew\Wizard\Question\LaravelAwareQuestion;
 use SanderMuller\RepoNew\Wizard\Question\LaravelVersionQuestion;
 use SanderMuller\RepoNew\Wizard\Question\NameQuestion;
+use SanderMuller\RepoNew\Wizard\Question\NamespaceQuestion;
 use SanderMuller\RepoNew\Wizard\Question\PackageTypeQuestion;
 use SanderMuller\RepoNew\Wizard\Question\PhpVersionQuestion;
 use SanderMuller\RepoNew\Wizard\Question\PluginShapeQuestion;
@@ -27,6 +28,7 @@ final class Wizard
         new ProjectVsPackageQuestion()->ask($io, $state);
         new PackageTypeQuestion()->ask($io, $state);
         new NameQuestion()->ask($io, $state);
+        new NamespaceQuestion()->ask($io, $state);
         new DescriptionQuestion()->ask($io, $state);
         new PhpVersionQuestion()->ask($io, $state);
         new LaravelVersionQuestion()->ask($io, $state);

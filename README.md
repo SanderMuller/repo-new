@@ -70,7 +70,7 @@ Per-category runtime and dev dependencies come from `repo-init`'s `references/pe
 
 ## How it works
 
-1. The wizard collects: category → vendor → package name → description → PHP version → (Laravel constraint and variant for `laravel-package`, plugin shape for `composer-plugin`) → `boost-skills` tags. Test framework and opt-ins come from flags or vendor defaults.
+1. The wizard collects: category → vendor → package name → root namespace (not for `laravel-project` or `skill-bundle`; default derived from the composer name, override with `--namespace`) → description → PHP version → (Laravel constraint and variant for `laravel-package`, plugin shape for `composer-plugin`) → `boost-skills` tags. Test framework and opt-ins come from flags or vendor defaults.
 2. Runs `laravel new --boost` (for `laravel-project`) or copies the category stubs (for package categories) from the installed `repo-init`.
 3. Substitutes placeholders (`__VENDOR__`, `__NAMESPACE__`, `__PACKAGE_STUDLY__`, …) across `composer.json`, source files, and CI workflows.
 4. Pre-allows Composer plugins (`phpstan/extension-installer`, `pestphp/pest-plugin`) before requiring dependencies, so install never aborts on the plugin allowlist.

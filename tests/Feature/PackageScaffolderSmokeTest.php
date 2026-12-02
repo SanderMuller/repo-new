@@ -65,13 +65,29 @@ it('scaffolds a php-package skeleton with all expected files', function (): void
     $composer = json_decode(file_get_contents($this->tmp . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
     expect($composer['name'])->toBe('sandermuller/queue-insights')
         ->and($composer['description'])->toBe('Queue insights for Laravel.')
-        ->and(array_key_first($composer['autoload']['psr-4']))->toBe('Sandermuller\\QueueInsights\\');
+        ->and(array_key_first($composer['autoload']['psr-4']))->toBe('SanderMuller\\QueueInsights\\');
 
     $src = file_get_contents($this->tmp . '/src/QueueInsights.php');
-    expect($src)->toContain('namespace Sandermuller\\QueueInsights;')
+    expect($src)->toContain('namespace SanderMuller\\QueueInsights;')
         ->and($src)->toContain('final class QueueInsights')
         ->and($result['stubsWritten'])
         ->toBeGreaterThan(5);
+});
+
+it('writes a namespace override into composer.json and the source file', function (): void {
+    $state = new WizardState();
+    $state->category = 'php-package';
+    $state->vendor = 'acme';
+    $state->package = 'queue-insights';
+    $state->namespace = 'Acme\\Tools\\Queue';
+    $state->description = 'Queue insights.';
+    $state->phpVersion = '8.4';
+    $state->testFramework = 'pest';
+
+    $this->scaffolder->scaffold($state, $this->tmp);
+
+    expect(composerJsonOf($this->tmp))->toHaveKey('autoload.psr-4', ['Acme\\Tools\\Queue\\' => 'src/'])
+        ->and(readFileContents($this->tmp . '/src/QueueInsights.php'))->toContain('namespace Acme\\Tools\\Queue;');
 });
 
 it('scaffolds a laravel-package with a plain ServiceProvider by default (sander variant)', function (): void {
