@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From `1.0.0` onwards `sandermuller/repo-new` follows standard SemVer — breaking changes ship as MAJOR (2.0.0+), additive as MINOR, fixes as PATCH. The pre-1.0 cadence (breaking-MINOR allowed) is closed; prior 0.x entries remain below as history.
 
+## 1.4.0 - 2026-12-02
+
+<!-- verified-sha: 9c8dfb49c67f3aa1e31e1cf8e076768fb4ef0a45 -->
+### Added
+
+- The wizard now asks for the root namespace and suggests one derived from the composer name. Set it without the prompt with `--namespace`, for example `--namespace='Acme\Tools\Queue'`. It does not apply to `laravel-project` or `skill-bundle`.
+
+### Fixed
+
+- A `sandermuller/*` package now gets the namespace `SanderMuller\…` instead of `Sandermuller\…`.
+
+**Full changelog:** https://github.com/SanderMuller/repo-new/compare/1.3.6...1.4.0
+
 ## 1.3.6 - 2026-11-23
 
 <!-- verified-sha: ab1a68b882bc274326771ea5905ca295c28c590b -->
@@ -191,6 +204,7 @@ composer global update sandermuller/repo-new
 
 
 
+
 ```
 The first `repo` run afterwards performs the one-time user-scope skill sync described above. Set `BOOST_SKIP_AUTOSYNC=1` to opt out. Same wizard, same flags as 1.0.0.
 
@@ -228,6 +242,7 @@ composer global update sandermuller/repo-new
 
 
 
+
 ```
 No further steps. Same wizard, same flags, same scaffolded output as 0.8.0.
 
@@ -251,6 +266,7 @@ No further steps. Same wizard, same flags, same scaffolded output as 0.8.0.
 
 ```bash
 composer global update sandermuller/repo-new
+
 
 
 
