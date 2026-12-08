@@ -193,18 +193,6 @@ First MINOR since the 1.0.0 stability declaration. Adds first-run self-sync of t
 
 ```bash
 composer global update sandermuller/repo-new
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 The first `repo` run afterwards performs the one-time user-scope skill sync described above. Set `BOOST_SKIP_AUTOSYNC=1` to opt out. Same wizard, same flags as 1.0.0.
 
@@ -230,19 +218,6 @@ The first `repo` run afterwards performs the one-time user-scope skill sync desc
 
 ```bash
 composer global update sandermuller/repo-new
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 No further steps. Same wizard, same flags, same scaffolded output as 0.8.0.
 
@@ -266,20 +241,6 @@ No further steps. Same wizard, same flags, same scaffolded output as 0.8.0.
 
 ```bash
 composer global update sandermuller/repo-new
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 No CLI flag or interactive-prompt changes — the wizard behaves identically. The differences land in the scaffolded output: new `repo new ...` invocations produce repos aligned with the boost-core 0.6 family.
 
