@@ -5,21 +5,15 @@ namespace SanderMuller\RepoNew\Scaffolder;
 use RuntimeException;
 
 /**
- * The repo-init workflow stubs pin PHP 8.4 (the package floor). When the
- * scaffold floors higher (`--php=8.5`, and every laravel-project), an 8.4
- * cell cannot install against `require.php: ^8.5` — so every pinned `8.4`
- * in .github/workflows/*.yml moves to the chosen version.
+ * The repo-init workflow stubs pin the package floor, and a newer PHP next to
+ * it. A cell below the scaffold's own floor cannot install against its
+ * `require.php`, so every lower pin in .github/workflows/*.yml moves up to the
+ * chosen version. A matrix cell that then repeats an earlier one is removed.
  */
 final class WorkflowPhpVersion
 {
-    private const string STUB_FLOOR = '8.4';
-
     public function apply(string $targetDir, string $phpVersion): void
     {
-        if ($phpVersion === self::STUB_FLOOR) {
-            return;
-        }
-
         $workflows = glob($targetDir . '/.github/workflows/*.yml');
 
         foreach ($workflows === false ? [] : $workflows as $path) {
@@ -28,15 +22,44 @@ final class WorkflowPhpVersion
                 throw new RuntimeException("Failed to read {$path}");
             }
 
-            $updated = (string) preg_replace(
-                "#\\b(php(?:-version)?:\\s*)'" . preg_quote(self::STUB_FLOOR, '#') . "'#",
-                "\${1}'{$phpVersion}'",
-                $contents,
-            );
+            $updated = $this->raise($contents, $phpVersion);
 
             if ($updated !== $contents && file_put_contents($path, $updated) === false) {
                 throw new RuntimeException("Failed to write {$path}");
             }
         }
+    }
+
+    private function raise(string $yaml, string $phpVersion): string
+    {
+        $raised = (string) preg_replace_callback(
+            "#\\b(php(?:-version)?:\\s*\\[?)'(\\d+\\.\\d+)'#",
+            static fn (array $match): string => version_compare($match[2], $phpVersion, '<')
+                ? "{$match[1]}'{$phpVersion}'"
+                : $match[0],
+            $yaml,
+        );
+
+        return $raised === $yaml ? $yaml : $this->withoutRepeatedCells($raised);
+    }
+
+    private function withoutRepeatedCells(string $yaml): string
+    {
+        $seen = [];
+
+        // Each cell goes together with the comment line that labels it.
+        return (string) preg_replace_callback(
+            "#^(?:[ \t]*\\#[^\n]*\n)?[ \t]*- (\\{ php:[^}\n]*\\})\n#m",
+            static function (array $match) use (&$seen): string {
+                if (isset($seen[$match[1]])) {
+                    return '';
+                }
+
+                $seen[$match[1]] = true;
+
+                return $match[0];
+            },
+            $yaml,
+        );
     }
 }

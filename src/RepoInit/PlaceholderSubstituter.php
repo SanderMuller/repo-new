@@ -31,7 +31,7 @@ final readonly class PlaceholderSubstituter
         // For JSON sources (composer.json autoload keys).
         $namespaceEscaped = str_replace('\\', '\\\\', $namespace);
 
-        $phpVersion = $state->phpVersion ?? '8.4';
+        $phpVersion = $state->phpVersion ?? '8.5';
         $testRunner = $state->testFramework ?? 'pest';
         $testCoverageFlag = $testRunner === 'phpunit' ? '--coverage-html=coverage' : '--coverage';
 

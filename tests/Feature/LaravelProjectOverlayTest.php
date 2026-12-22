@@ -148,9 +148,11 @@ it('raises require.php to the laravel-project floor and pins workflows to it', f
     $this->scaffolder->overlay($this->state, $this->tmp);
 
     expect(composerJsonOf($this->tmp))
-        ->toHaveKey('require.php', '^8.5')
+        ->toHaveKey('require.php', '^8.6')
         ->toHaveKey('name', 'acme/shop')
-        ->and(workflowsOf($this->tmp))->not->toContain("'8.4'");
+        ->and(workflowsOf($this->tmp))->toContain("php-version: '8.6'")
+        ->not->toContain("'8.4'")
+        ->not->toContain("'8.5'");
 });
 
 it('refuses to flip an explicitly denied Composer plugin', function (): void {
