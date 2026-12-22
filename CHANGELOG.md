@@ -9,13 +9,11 @@ From `1.0.0` onwards `sandermuller/repo-new` follows standard SemVer — breakin
 
 ## 1.5.0 - 2026-12-22
 
-<!-- verified-sha: e32715bd842b89d993d973d86a1e7d2cddb72045 -->
-
-## Added
+### Added
 
 - Added `--php=8.6` for packages. The default stays `8.4`. With repo-init 1.30.1, the CI of a new package tests each PHP version from its floor up to 8.6.
 
-## Changed
+### Changed
 
 - Changed `laravel-project` to PHP `^8.6`, the newest stable version. `--php=8.5` no longer works for it, and the machine that runs the scaffold needs PHP 8.6.
 
