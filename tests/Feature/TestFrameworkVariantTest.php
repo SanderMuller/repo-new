@@ -31,7 +31,7 @@ function variantState(string $category, string $framework, array $overrides = []
     $state->vendor = 'sandermuller';
     $state->package = 'demo-thing';
     $state->description = 'Demo.';
-    $state->phpVersion = $overrides['phpVersion'] ?? '8.4';
+    $state->phpVersion = $overrides['phpVersion'] ?? '8.5';
     $state->testFramework = $framework;
     $state->authorName = 'Sander Muller';
     $state->authorEmail = 'github@scode.nl';
@@ -133,17 +133,18 @@ it('runs the stub framework in CI even when the stub ships the other command', f
         ->toEndWith("\n");
 });
 
-it('moves every pinned PHP 8.4 in the workflows to 8.5 for --php=8.5', function (): void {
+it('moves every pinned PHP below the floor up to it', function (string $phpVersion): void {
     variantScaffolder(new RecordingComposerRunner())
-        ->scaffold(variantState('php-package', 'pest', ['phpVersion' => '8.5']), $this->tmp);
+        ->scaffold(variantState('php-package', 'pest', ['phpVersion' => $phpVersion]), $this->tmp);
 
-    $workflows = workflowsOf($this->tmp);
+    preg_match_all("#php(?:-version)?: '([\d.]+)'#", workflowsOf($this->tmp), $pins);
+    sort($pins[1]);
 
-    expect($workflows)->not->toContain("'8.4'")
-        ->and($workflows)->toContain("php: '8.5'")
-        ->and($workflows)->toContain("php-version: '8.5'")
-        ->and(composerJsonOf($this->tmp))->toHaveKey('require.php', '^8.5');
-});
+    // run-tests.yml, phpstan.yml, pint-check.yml and rector-check.yml each pin at least one.
+    expect(count($pins[1]))->toBeGreaterThanOrEqual(5)
+        ->and($pins[1][0] ?? null)->toBe($phpVersion)
+        ->and(composerJsonOf($this->tmp))->toHaveKey('require.php', "^{$phpVersion}");
+})->with(['8.5', '8.6']);
 
 it('does not re-require unconstrained deps the stub already pins', function (): void {
     $composer = new RecordingComposerRunner();
@@ -178,12 +179,13 @@ it('does not request spatie/laravel-package-tools for the sander variant', funct
         ->not->toContain('spatie/laravel-package-tools');
 });
 
-it('pins the swapped-in laravel-package CI matrix to 8.5 for --php=8.5', function (): void {
+it('pins the swapped-in laravel-package CI matrix to 8.6 for --php=8.6', function (): void {
     variantScaffolder(new RecordingComposerRunner())
-        ->scaffold(variantState('laravel-package', 'pest', ['variant' => 'spatie', 'phpVersion' => '8.5']), $this->tmp);
+        ->scaffold(variantState('laravel-package', 'pest', ['variant' => 'spatie', 'phpVersion' => '8.6']), $this->tmp);
 
-    expect(workflowsOf($this->tmp))->not->toContain("'8.4'")
-        ->toContain("php: '8.5'");
+    expect(workflowsOf($this->tmp))->not->toContain("php: '8.4'")
+        ->not->toContain("php: '8.5'")
+        ->toContain("php: '8.6'");
 });
 
 it('drops the Laravel 12 CI cells for a ^13.0 range, keeping the 13 cells', function (string $framework, string $variant): void {

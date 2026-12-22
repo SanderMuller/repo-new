@@ -54,15 +54,15 @@ it('defaults laravelVersions for laravel-package', function (): void {
     $state->applyDefaults();
 
     expect($state->laravelVersions)->toBe('^12.0||^13.0')
-        ->and($state->phpVersion)->toBe('8.4');
+        ->and($state->phpVersion)->toBe('8.5');
 });
 
-it('defaults laravel-project to PHP 8.5, the newest stable', function (): void {
+it('defaults laravel-project to PHP 8.6, the newest stable', function (): void {
     $state = new WizardState();
     $state->category = 'laravel-project';
     $state->applyDefaults();
 
-    expect($state->phpVersion)->toBe('8.5');
+    expect($state->phpVersion)->toBe('8.6');
 });
 
 it('defaults the laravel-package variant by vendor', function (string $vendor, string $variant): void {
