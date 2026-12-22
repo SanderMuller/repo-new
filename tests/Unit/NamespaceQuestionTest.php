@@ -103,7 +103,7 @@ it('accepts a reserved word after the first segment', function (): void {
 it('asks for the namespace during a wizard run', function (): void {
     $state = namespaceQuestionState();
     $state->description = 'Demo.';
-    $state->phpVersion = '8.5';
+    $state->phpVersion = '8.4';
     $state->skillTags = [];
 
     new Wizard()->run(namespaceQuestionIo('Acme\\Queue'), $state);

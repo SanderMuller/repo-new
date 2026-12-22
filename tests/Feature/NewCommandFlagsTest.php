@@ -42,7 +42,7 @@ it('rejects an unsupported --php before scaffolding anything', function (string 
         ->and($tester->getDisplay())->toContain('--php must be one of')
         ->and(scandir($this->tmp))->toBe(['.', '..']);
 })->with([
-    'php 8.4 for a package' => ['php-package', '8.4'],
+    'php 8.3 for a package' => ['php-package', '8.3'],
     'php 8.5 for a laravel-project' => ['laravel-project', '8.5'],
     'garbage' => ['php-package', 'latest'],
 ]);
@@ -62,12 +62,12 @@ it('rejects an unknown --variant', function (): void {
 });
 
 it('warns that --with-security-advisories is a deprecated no-op', function (): void {
-    // --php=8.4 stops the run right after the warning, before any scaffolding.
+    // --php=8.3 stops the run right after the warning, before any scaffolding.
     $tester = runNew([
         'name' => 'acme/demo',
         '--type' => 'php-package',
         '--description' => 'Demo.',
-        '--php' => '8.4',
+        '--php' => '8.3',
         '--with-security-advisories' => true,
         '--no-interaction' => true,
     ]);
@@ -77,12 +77,12 @@ it('warns that --with-security-advisories is a deprecated no-op', function (): v
 });
 
 it('warns that --with-hihaho-rules is a deprecated no-op', function (string $flag): void {
-    // --php=8.4 stops the run right after the warning, before any scaffolding.
+    // --php=8.3 stops the run right after the warning, before any scaffolding.
     $tester = runNew([
         'name' => 'acme/demo',
         '--type' => 'php-package',
         '--description' => 'Demo.',
-        '--php' => '8.4',
+        '--php' => '8.3',
         $flag => true,
         '--no-interaction' => true,
     ]);
@@ -94,7 +94,7 @@ it('warns that --with-hihaho-rules is a deprecated no-op', function (string $fla
 it('re-checks --php after the wizard picks the category', function (): void {
     $tester = new CommandTester(new Application()->find('new'));
     $tester->setInputs(['project']);
-    $tester->execute(['name' => 'acme/demo', '--description' => 'Demo.', '--php' => '8.5']);
+    $tester->execute(['name' => 'acme/demo', '--description' => 'Demo.', '--php' => '8.4']);
 
     expect($tester->getStatusCode())->toBe(65)
         ->and($tester->getDisplay())->toContain('for laravel-project')
