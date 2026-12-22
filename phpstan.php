@@ -3,5 +3,10 @@
 use SanderMuller\PhpstanPreset\Preset;
 
 return Preset::package()
-    ->withParameters(['symplify' => ['modern' => true, 'collections' => true]])
+    ->withParameters([
+        'symplify' => [
+            'modern' => true,
+            'collections' => true,
+        ],
+    ])
     ->build();
