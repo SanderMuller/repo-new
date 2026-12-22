@@ -54,7 +54,7 @@ it('defaults laravelVersions for laravel-package', function (): void {
     $state->applyDefaults();
 
     expect($state->laravelVersions)->toBe('^12.0||^13.0')
-        ->and($state->phpVersion)->toBe('8.5');
+        ->and($state->phpVersion)->toBe('8.4');
 });
 
 it('defaults laravel-project to PHP 8.6, the newest stable', function (): void {

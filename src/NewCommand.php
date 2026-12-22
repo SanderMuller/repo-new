@@ -58,7 +58,7 @@ final class NewCommand extends Command
             ->addOption('vendor', null, InputOption::VALUE_REQUIRED, 'Composer vendor.')
             ->addOption('namespace', null, InputOption::VALUE_REQUIRED, 'Root PHP namespace. Not for laravel-project or skill-bundle. Default: derived from the composer name.')
             ->addOption('description', null, InputOption::VALUE_REQUIRED, 'One-line description.')
-            ->addOption('php', null, InputOption::VALUE_REQUIRED, 'PHP version: 8.5|8.6 for packages (default 8.5); 8.6 for laravel-project')
+            ->addOption('php', null, InputOption::VALUE_REQUIRED, 'PHP version: 8.4|8.5|8.6 for packages (default 8.4); 8.6 for laravel-project')
             ->addOption('laravel', null, InputOption::VALUE_REQUIRED, 'Laravel constraint (laravel-package only).')
             ->addOption('test-framework', null, InputOption::VALUE_REQUIRED, 'pest|phpunit')
             ->addOption('variant', null, InputOption::VALUE_REQUIRED, 'laravel-package service provider base: ' . implode('|', VariantQuestion::VARIANTS) . ' (default spatie for vendor hihaho, else sander)')

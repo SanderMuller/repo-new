@@ -48,7 +48,7 @@ it('scaffolds a php-package skeleton with all expected files', function (): void
     $state->vendor = 'sandermuller';
     $state->package = 'queue-insights';
     $state->description = 'Queue insights for Laravel.';
-    $state->phpVersion = '8.5';
+    $state->phpVersion = '8.4';
     $state->testFramework = 'pest';
     $state->authorName = 'Sander Muller';
     $state->authorEmail = 'github@scode.nl';
@@ -81,7 +81,7 @@ it('writes a namespace override into composer.json and the source file', functio
     $state->package = 'queue-insights';
     $state->namespace = 'Acme\\Tools\\Queue';
     $state->description = 'Queue insights.';
-    $state->phpVersion = '8.5';
+    $state->phpVersion = '8.4';
     $state->testFramework = 'pest';
 
     $this->scaffolder->scaffold($state, $this->tmp);
@@ -96,7 +96,7 @@ it('scaffolds a laravel-package with a plain ServiceProvider by default (sander 
     $state->vendor = 'sandermuller';
     $state->package = 'queue-insights';
     $state->description = 'Queue insights for Laravel.';
-    $state->phpVersion = '8.5';
+    $state->phpVersion = '8.4';
     $state->laravelVersions = '^12.0||^13.0';
     $state->testFramework = 'pest';
     $state->variant = 'sander';
@@ -119,7 +119,7 @@ it('scaffolds a laravel-package with the spatie/laravel-package-tools ServicePro
     $state->vendor = 'hihaho';
     $state->package = 'queue-insights';
     $state->description = 'Queue insights for Laravel.';
-    $state->phpVersion = '8.5';
+    $state->phpVersion = '8.4';
     $state->laravelVersions = '^12.0||^13.0';
     $state->testFramework = 'phpunit';
     $state->variant = 'spatie';
@@ -138,7 +138,7 @@ it('scaffolds a skill-bundle with the lean shared set and no PHP toolchain', fun
     $state->vendor = 'sandermuller';
     $state->package = 'my-skills';
     $state->description = 'A bundle of AI skills.';
-    $state->phpVersion = '8.5';
+    $state->phpVersion = '8.4';
     $state->testFramework = 'pest'; // even with pest set, skill-bundle gets no test-framework overlay
     $state->authorName = 'Sander Muller';
     $state->authorEmail = 'github@scode.nl';
@@ -182,7 +182,7 @@ it('writes a .config/boost.php that parses when skill tags are picked', function
     $state->vendor = 'sandermuller';
     $state->package = 'queue-insights';
     $state->description = 'Queue insights.';
-    $state->phpVersion = '8.5';
+    $state->phpVersion = '8.4';
     $state->testFramework = 'pest';
     $state->skillTags = ['php', 'github'];
     $state->authorName = 'Sander Muller';
