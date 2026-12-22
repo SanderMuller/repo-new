@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 From `1.0.0` onwards `sandermuller/repo-new` follows standard SemVer — breaking changes ship as MAJOR (2.0.0+), additive as MINOR, fixes as PATCH. The pre-1.0 cadence (breaking-MINOR allowed) is closed; prior 0.x entries remain below as history.
 
+## 1.5.0 - 2026-12-22
+
+<!-- verified-sha: e32715bd842b89d993d973d86a1e7d2cddb72045 -->
+
+## Added
+
+- Added `--php=8.6` for packages. The default stays `8.4`. With repo-init 1.30.1, the CI of a new package tests each PHP version from its floor up to 8.6.
+
+## Changed
+
+- Changed `laravel-project` to PHP `^8.6`, the newest stable version. `--php=8.5` no longer works for it, and the machine that runs the scaffold needs PHP 8.6.
+
+**Full changelog:** https://github.com/SanderMuller/repo-new/compare/1.4.0...1.5.0
+
 ## 1.4.0 - 2026-12-02
 
 <!-- verified-sha: 9c8dfb49c67f3aa1e31e1cf8e076768fb4ef0a45 -->
