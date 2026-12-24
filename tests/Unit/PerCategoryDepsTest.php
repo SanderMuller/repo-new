@@ -13,7 +13,7 @@ it('returns expected dev deps for php-package with pest', function (): void {
     $names = array_map(fn (string $e): string => trim(explode(':', $e, 2)[0]), $list->requireDev);
 
     expect($names)
-        ->toContain('phpstan/phpstan', 'pestphp/pest', 'laravel/pint', 'stolt/php-lean')
+        ->toContain('rector/rector', 'pestphp/pest', 'laravel/pint', 'stolt/php-lean')
         ->and($names)->not->toContain('phpunit/phpunit');
 });
 
